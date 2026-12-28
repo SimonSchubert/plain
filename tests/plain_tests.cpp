@@ -2162,10 +2162,9 @@ private slots:
             QTRY_VERIFY(plain.item("unsaved")->property("opened").toBool());
             auto *choices = qobject_cast<QQuickItem *>(plain.item("choices"));
             QTRY_COMPARE(choices->property("columns").toInt(), narrow ? 1 : 3);
-            for (const char *name : {"cancelButton", "discardButton", "saveButton"}) {
-                auto *button = qobject_cast<QQuickItem *>(plain.item(name));
-                QTRY_VERIFY2(button->x() + button->width() <= choices->width() + 1, name);
-            }
+            QCOMPARE(choices->childItems().size(), 3);
+            for (QQuickItem *button : choices->childItems())
+                QTRY_VERIFY2(button->x() + button->width() <= choices->width() + 1, qPrintable(button->property("text").toString()));
             QTRY_VERIFY2(choices->width() <= plain.item("unsaved")->property("availableWidth").toReal() + 1,
                 qPrintable(QString("%1 of %2").arg(choices->width()).arg(plain.item("unsaved")->property("availableWidth").toReal())));
             plain.key(Qt::Key_Escape);

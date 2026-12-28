@@ -664,7 +664,6 @@ ApplicationWindow {
                 rowSpacing: 0
                 DialogButton {
                     id: cancelButton
-                    objectName: "cancelButton"
                     Layout.fillWidth: choices.stacked
                     text: qsTr("Cancel")
                     formattedText: qsTr("<u>C</u>ancel")
@@ -673,7 +672,6 @@ ApplicationWindow {
                 }
                 DialogButton {
                     id: discardButton
-                    objectName: "discardButton"
                     Layout.fillWidth: choices.stacked
                     text: qsTr("Discard")
                     formattedText: qsTr("<u>D</u>iscard")
@@ -682,7 +680,6 @@ ApplicationWindow {
                 }
                 DialogButton {
                     id: saveButton
-                    objectName: "saveButton"
                     Layout.fillWidth: choices.stacked
                     primary: true
                     text: qsTr("Save")
